@@ -1,8 +1,62 @@
-<Window xmlns="https://github.com/avaloniaui"
+﻿<Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
         x:Class="WPF.MainWindow"
+        Background="#DAA502"
         Title="WPF">
+ <Grid RowDefinitions="Auto, *" ColumnDefinitions="250, *">
+    
+    <Border Grid.Row="0" Grid.RowSpan="2" Grid.Column="0" Background="Black">
+        <Border Background="#2b2b2b" 
+                Margin="10, 45, 5, 10" 
+                CornerRadius="15">
+            <DockPanel>
+                <Button x:Name="BtnNewNote" 
+                        DockPanel.Dock="Bottom"
+                        Content="НОВА НОТАТКА" 
+                        Background="#2d4a22" Foreground="White"
+                        Height="40" Margin="10" 
+                        CornerRadius="10"
+                        FontSize="14" FontWeight="Bold"
+                        BorderBrush="Black" BorderThickness="1.5"
+                        HorizontalAlignment="Stretch"
+                        HorizontalContentAlignment="Center"/>
+
+                <StackPanel DockPanel.Dock="Top">
+                    <TextBox x:Name="SearchBox" 
+                             Watermark="Пошук нотатки..." 
+                             Margin="10" Height="35"
+                             Background="#3c3c3c" Foreground="White"
+                             CornerRadius="10" BorderBrush="Black" BorderThickness="1.5"/>
+                    
+                    <TextBlock Text="МОЇ НОТАТКИ" 
+                               Foreground="White" FontSize="16" FontWeight="Bold" 
+                               Margin="15,5"/>
+                </StackPanel>
+
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel x:Name="NotesContainer" Margin="5">
+                        </StackPanel>
+                </ScrollViewer>
+            </DockPanel>
+        </Border>
+    </Border>
+
+    <Border Grid.Row="0" Grid.RowSpan="2" Grid.Column="1" Background="Black">
+        <Border Background="{StaticResource MyOrange}" 
+                Margin="5, 45, 10, 10" 
+                CornerRadius="15">
+            </Border>
+    </Border>
+
+    <TextBlock Grid.Row="0" Grid.Column="1" 
+               Text="SAFE NOTES" 
+               FontSize="16" FontWeight="Bold" Foreground="White"
+               HorizontalAlignment="Center" 
+               Margin="0,15"/>
+</Grid>
+          
+      
 </Window>
