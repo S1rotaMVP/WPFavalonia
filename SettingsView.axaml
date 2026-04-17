@@ -1,0 +1,61 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="using:WPF"
+             x:Class="WPF.SettingsView"
+             x:DataType="local:LanguageManager"
+             Background="#1a1a1a"> 
+    
+    <Grid RowDefinitions="Auto, *">
+        <Border Grid.Row="0" Background="Black" Height="70" BoxShadow="0 4 10 0 #40000000">
+            <Grid ColumnDefinitions="Auto, *, Auto">
+                <Button x:Name="BtnBack" Click="BtnBack_Click" 
+                        Background="Transparent" BorderThickness="0" Margin="15,0">
+                    <TextBlock Text="←" FontSize="24" Foreground="#DAA502"/>
+                </Button>
+                <TextBlock Grid.Column="1" Text="{Binding SettingsHeader}" 
+                           Foreground="#DAA502" FontSize="20" FontWeight="Bold" 
+                           VerticalAlignment="Center" HorizontalAlignment="Center"/>
+                <Rectangle Grid.Column="2" Width="50" Fill="Transparent"/>
+            </Grid>
+        </Border>
+
+        <ScrollViewer Grid.Row="1">
+            <StackPanel Margin="30" Spacing="20" MaxWidth="500" HorizontalAlignment="Stretch">
+                
+                <Border Background="#2b2b2b" Padding="20" CornerRadius="15" BorderBrush="#DAA502" BorderThickness="1">
+                    <Grid ColumnDefinitions="*, Auto">
+                        <StackPanel Spacing="5" VerticalAlignment="Center">
+                            <TextBlock Text="{Binding ThemeLabel}" Foreground="#DAA502" FontWeight="Bold" FontSize="14"/>
+                            <TextBlock Text="{Binding DarkThemeDesc}" Foreground="White" Opacity="0.8" FontSize="12"/>
+                        </StackPanel>
+                        <ToggleSwitch Grid.Column="1" IsChecked="True" 
+                                      OffContent="" OnContent="" 
+                                      VerticalAlignment="Center"/>
+                    </Grid>
+                </Border>
+
+                <Border Background="#2b2b2b" Padding="20" CornerRadius="15">
+                    <StackPanel Spacing="15">
+                        <TextBlock Text="{Binding LanguageLabel}" Foreground="#DAA502" FontWeight="Bold" FontSize="14"/>
+                        
+                        <ComboBox SelectedIndex="0" 
+                                  SelectionChanged="LanguageComboBox_SelectionChanged"
+                                  HorizontalAlignment="Stretch" 
+                                  Background="#3c3c3c" 
+                                  Foreground="White">
+                            <ComboBoxItem Content="Українська"/>
+                            <ComboBoxItem Content="English"/>
+                        </ComboBox>
+                    </StackPanel>
+                </Border>
+
+                <Border Background="#DAA502" Height="100" CornerRadius="15">
+                    <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                        <TextBlock Text="SAFE NOTES v1.0" Foreground="Black" FontWeight="Bold" FontSize="18"/>
+                    </StackPanel>
+                </Border>
+
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</UserControl>

@@ -18,4 +18,13 @@
       <PrivateAssets Condition="'$(Configuration)' != 'Debug'">All</PrivateAssets>
     </PackageReference>
   </ItemGroup>
+
+  <ItemGroup>
+    <Compile Update="NotesView.axaml.cs">
+      <DependentUpon>NotesView.axaml</DependentUpon>
+    </Compile>
+    <Compile Update="SettingsView.axaml.cs">
+      <DependentUpon>SettingsView.axaml</DependentUpon>
+    </Compile>
+  </ItemGroup>
 </Project>
