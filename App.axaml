@@ -2,14 +2,17 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              x:Class="WPF.App"
              RequestedThemeVariant="Default">
-             <!-- "Default" ThemeVariant follows system theme variant. "Dark" or "Light" are other available options. -->
-      <Application.Resources>
-             <SolidColorBrush x:Key="MyOrange" Color="#DAA520"/>
-             <SolidColorBrush x:Key="MyDark" Color="#2b2b2b"/>
-             <SolidColorBrush x:Key="MyBorder" Color="Black"/>
-      </Application.Resources>
+             
+    <Application.Resources>
+        <SolidColorBrush x:Key="MyOrange" Color="#DAA520"/>
+        <SolidColorBrush x:Key="MyDark" Color="#2b2b2b"/>
+        <SolidColorBrush x:Key="MyBorder" Color="Black"/>
+    </Application.Resources>
 
     <Application.Styles>
         <FluentTheme />
+        <Style Selector="Window">
+            <Setter Property="FontFamily" Value="Segoe UI, Microsoft Sans Serif, sans-serif" />
+        </Style>
     </Application.Styles>
 </Application>

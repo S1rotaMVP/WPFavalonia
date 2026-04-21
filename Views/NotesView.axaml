@@ -1,0 +1,125 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="900" d:DesignHeight="500"
+             x:Class="WPF.Views.NotesView"
+             xmlns:models="using:WPF.Models"
+             xmlns:services="using:WPF.Services"
+             x:DataType="services:LanguageManager"> 
+
+    <Grid RowDefinitions="Auto, *" ColumnDefinitions="250, *">
+        
+        <Border Grid.Row="0" Grid.RowSpan="2" Grid.Column="0" Background="{Binding MainBg}">
+            <Border Background="{Binding CardBg}" Margin="10, 45, 5, 10" CornerRadius="15">
+                <DockPanel>
+                    <Button x:Name="BtnSaveNote" DockPanel.Dock="Bottom" Click="BtnSaveNote_Click"
+                            Content="{Binding SaveNote}" Height="45" Margin="10"
+                            Background="#2d4a22" Foreground="White" FontSize="14" FontWeight="Bold"
+                            CornerRadius="10" BorderBrush="Black" BorderThickness="1.5"
+                            HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"/>
+
+                    <StackPanel DockPanel.Dock="Top">
+                        <TextBox x:Name="SearchBox" KeyUp="SearchBox_KeyUp" 
+                                 Watermark="{Binding SearchWatermark}" 
+                                 Margin="10" Height="35" Background="{Binding MainBg}" Foreground="{Binding TextColor}"
+                                 CornerRadius="10" BorderBrush="{Binding AccentColor}" BorderThickness="1.5">
+                            <TextBox.Resources>
+                                <SolidColorBrush x:Key="TextControlBackgroundFocused" Color="{Binding MainBg}"/>
+                                <SolidColorBrush x:Key="TextControlBackgroundPointerOver" Color="{Binding MainBg}" Opacity="0.8"/>
+                                <SolidColorBrush x:Key="TextControlBorderBrushFocused" Color="{Binding AccentColor}"/>
+                            </TextBox.Resources>
+                        </TextBox>
+                        <TextBlock Text="{Binding MyNotes}" Foreground="{Binding TextColor}" FontSize="16" FontWeight="Bold" Margin="15,5"/>
+                    </StackPanel>
+
+                    <ListBox x:Name="NotesList" SelectionChanged="NotesList_SelectionChanged"
+                             Background="Transparent" BorderThickness="0" Margin="5">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate x:DataType="models:Note"> 
+                                <Border Background="{Binding $parent[UserControl].((services:LanguageManager)DataContext).MainBg}" 
+                                        Margin="2" CornerRadius="8" Padding="10">
+                                    <TextBlock Text="{Binding Title}" Foreground="{Binding $parent[UserControl].((services:LanguageManager)DataContext).TextColor}" 
+                                               FontSize="14" FontWeight="Bold"/>
+                                </Border>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                </DockPanel>
+            </Border>
+        </Border>
+
+        <Border Grid.Row="0" Grid.RowSpan="2" Grid.Column="1" Background="{Binding MainBg}">
+            <Border Background="{Binding AccentColor}" Margin="5, 45, 10, 10" CornerRadius="15">
+                <DockPanel>
+                    
+                    <Grid DockPanel.Dock="Top" Margin="20,10,20,0">
+                        <Button HorizontalAlignment="Left" Width="80" Height="40" 
+                                Background="#1a1a1a" BorderBrush="Black" BorderThickness="1.5" CornerRadius="8">
+                            <TextBlock Text="📦" FontSize="18" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Button>
+
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8">
+                            <Border BorderBrush="Black" BorderThickness="1.5" CornerRadius="8" Background="Transparent" Padding="1">
+                                <StackPanel Orientation="Horizontal">
+                                    <Button Content="B" Click="BtnBold_Click" Width="35" Height="35" Margin="2" Background="Transparent" Foreground="Black" FontSize="16" FontWeight="Bold" CornerRadius="5" BorderThickness="0"/>
+                                    <Button Click="BtnItalic_Click" Width="35" Height="35" Margin="2" Background="Transparent" Foreground="Black" CornerRadius="5" BorderThickness="0">
+                                        <TextBlock Text="I" FontStyle="Italic" FontWeight="Bold" FontSize="18" FontFamily="Times New Roman"/>
+                                    </Button>
+                                    <Button Click="BtnUnderline_Click" Width="35" Height="35" Margin="2" Background="Transparent" Foreground="Black" CornerRadius="5" BorderThickness="0">
+                                        <TextBlock Text="U" TextDecorations="Underline" FontWeight="Bold" FontSize="16"/>
+                                    </Button>
+                                </StackPanel>
+                            </Border>
+
+                            <Button x:Name="BtnSettings" Click="BtnSettings_Click" Width="43" Height="40" 
+                                    Background="Transparent" BorderBrush="Black" BorderThickness="1.5" CornerRadius="8">
+                                <TextBlock Text="⚙" FontSize="20" Foreground="Black"/>
+                            </Button>
+
+                            <Button x:Name="BtnDeleteNote" Click="BtnDeleteNote_Click" Width="43" Height="40" 
+                                    Background="#8b0000" BorderBrush="Black" BorderThickness="1.5" CornerRadius="8">
+                                <TextBlock Text="🗑" FontSize="18" Foreground="White"/>
+                            </Button>
+                        </StackPanel>
+                    </Grid>
+
+                    <Border BorderBrush="Black" BorderThickness="2" CornerRadius="10" Margin="15">
+                        <ScrollViewer VerticalScrollBarVisibility="Auto">
+                            <StackPanel Margin="10">
+                                <Border BorderBrush="Black" BorderThickness="1.5" CornerRadius="8" Height="40" Margin="0,0,0,10">
+                                    <Grid ColumnDefinitions="Auto, *, Auto">
+                                        <TextBlock Grid.Column="0" Text="{Binding TitleLabel}" VerticalAlignment="Center" Margin="10,0,5,0" FontWeight="Bold" Foreground="Black"/>
+                                        <TextBox Grid.Column="1" x:Name="TitleEditor" Watermark="{Binding TitleWatermark}" 
+                                                 Background="Transparent" BorderThickness="0" Foreground="Black" VerticalContentAlignment="Center" FontSize="15">
+                                            <TextBox.Resources>
+                                                <SolidColorBrush x:Key="TextControlBackgroundFocused" Color="Transparent"/>
+                                                <SolidColorBrush x:Key="TextControlBackgroundPointerOver" Color="Transparent"/>
+                                                <Thickness x:Key="TextControlBorderThemeThicknessFocused">0</Thickness>
+                                            </TextBox.Resources>
+                                        </TextBox>
+                                        <TextBlock Grid.Column="2" Text="✎" VerticalAlignment="Center" Margin="0,0,10,0" Foreground="Black" Opacity="0.6" FontSize="18"/>
+                                    </Grid>
+                                </Border>
+
+                                <TextBox x:Name="NoteEditor" Watermark="{Binding NoteWatermark}" 
+                                         AcceptsReturn="True" TextWrapping="Wrap" Background="Transparent" BorderThickness="0" 
+                                         FontSize="18" Foreground="Black" Padding="10" CaretBrush="Black">
+                                    <TextBox.Resources>
+                                        <SolidColorBrush x:Key="TextControlBackgroundFocused" Color="Transparent"/>
+                                        <SolidColorBrush x:Key="TextControlBackgroundPointerOver" Color="Transparent"/>
+                                        <Thickness x:Key="TextControlBorderThemeThicknessFocused">0</Thickness>
+                                    </TextBox.Resources>
+                                </TextBox>
+                            </StackPanel>
+                        </ScrollViewer>
+                    </Border>
+                </DockPanel>
+            </Border>
+        </Border>
+
+        <TextBlock Grid.Row="0" Grid.Column="1" Text="{Binding SafeNotesHeader}" 
+                   FontSize="16" FontWeight="Bold" Foreground="{Binding TextColor}" 
+                   HorizontalAlignment="Center" Margin="0,15"/>
+    </Grid>
+</UserControl>

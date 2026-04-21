@@ -1,0 +1,74 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:services="using:WPF.Services"
+             x:Class="WPF.Views.SettingsView"
+             x:DataType="services:LanguageManager"
+             Background="{Binding MainBg}"> 
+
+    <UserControl.Resources>
+        <services:BoolToLanguageConverter x:Key="BoolToLanguageConverter"/>
+    </UserControl.Resources>
+
+    <Grid RowDefinitions="Auto, *">
+        <Border Grid.Row="0" Background="Black" Height="70" BoxShadow="0 4 10 0 #40000000">
+            <Grid ColumnDefinitions="Auto, *, Auto">
+                <Button x:Name="BtnBack" Click="BtnBack_Click" 
+                        Background="Transparent" BorderThickness="0" Margin="15,0">
+                    <TextBlock Text="←" FontSize="24" Foreground="{Binding AccentColor}"/>
+                </Button>
+                
+                <TextBlock Grid.Column="1" Text="{Binding SettingsHeader}" 
+                           Foreground="{Binding AccentColor}" FontSize="22" FontWeight="Bold" 
+                           VerticalAlignment="Center" HorizontalAlignment="Center"/>
+                
+                <Rectangle Grid.Column="2" Width="50" Fill="Transparent"/>
+            </Grid>
+        </Border>
+
+        <ScrollViewer Grid.Row="1">
+            <StackPanel Margin="30" Spacing="20" MaxWidth="500" HorizontalAlignment="Stretch">
+                
+                <Border Background="{Binding CardBg}" Padding="20" CornerRadius="15" BorderBrush="{Binding AccentColor}" BorderThickness="1">
+                    <Grid ColumnDefinitions="*, Auto">
+                        <StackPanel Spacing="5" VerticalAlignment="Center">
+                            <TextBlock Text="{Binding ThemeLabel}" Foreground="{Binding AccentColor}" FontWeight="Bold" FontSize="14"/>
+                            <TextBlock Text="{Binding DarkThemeDesc}" Foreground="{Binding TextColor}" Opacity="0.8" FontSize="12"/>
+                        </StackPanel>
+                        <ToggleSwitch Grid.Column="1" IsChecked="{Binding IsDarkMode, Mode=TwoWay}" 
+                                      OffContent="" OnContent="" VerticalAlignment="Center"/>
+                    </Grid>
+                </Border>
+
+                <Border Background="{Binding CardBg}" Padding="20" CornerRadius="15">
+                    <StackPanel Spacing="15">
+                        <TextBlock Text="{Binding LanguageLabel}" Foreground="{Binding AccentColor}" FontWeight="Bold" FontSize="14"/>
+                        <ComboBox SelectedIndex="{Binding IsUkrainian, Converter={StaticResource BoolToLanguageConverter}, Mode=TwoWay}" 
+                                  HorizontalAlignment="Stretch" 
+                                  Background="#3c3c3c" Foreground="White" CornerRadius="8" BorderBrush="{Binding AccentColor}">
+                            <ComboBoxItem Content="Українська"/>
+                            <ComboBoxItem Content="English"/>
+                        </ComboBox>
+                    </StackPanel>
+                </Border>
+
+               <Border Background="{Binding AccentColor}" Padding="25" CornerRadius="15">
+    <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+        <TextBlock Text="SAFE NOTES" Foreground="Black" FontWeight="Heavy" FontSize="22" HorizontalAlignment="Center"/>
+        <TextBlock Text="v1.0.2 - Stable" Foreground="Black" Opacity="0.7" FontSize="13" HorizontalAlignment="Center" Margin="0,0,0,10"/>
+        
+        <Button x:Name="BtnLogout" Click="BtnLogout_Click" 
+                Content="ВИЙТИ З АКАУНТУ" 
+                Width="180" Height="40"
+                Margin="0,10,0,0"
+                Background="#c0392b" Foreground="White" 
+                FontWeight="Bold" FontSize="12" 
+                CornerRadius="8"
+                HorizontalAlignment="Center"
+                HorizontalContentAlignment="Center"/>
+    </StackPanel>
+</Border>
+
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</UserControl>

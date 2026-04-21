@@ -20,10 +20,10 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Compile Update="NotesView.axaml.cs">
+    <Compile Update="Views\NotesView.axaml.cs">
       <DependentUpon>NotesView.axaml</DependentUpon>
     </Compile>
-    <Compile Update="SettingsView.axaml.cs">
+    <Compile Update="Views\SettingsView.axaml.cs">
       <DependentUpon>SettingsView.axaml</DependentUpon>
     </Compile>
   </ItemGroup>
