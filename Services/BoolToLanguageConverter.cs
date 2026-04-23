@@ -2,7 +2,7 @@
 using System.Globalization;
 using Avalonia.Data.Converters;
 
-namespace WPF.Services
+namespace SafeNotes.Services
 {
     public class BoolToLanguageConverter : IValueConverter
     {

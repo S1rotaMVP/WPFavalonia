@@ -1,4 +1,4 @@
-﻿namespace WPF.Models
+﻿namespace SafeNotes.Models
 {
     public class User
     {

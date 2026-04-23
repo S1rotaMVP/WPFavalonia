@@ -1,9 +1,9 @@
 using Avalonia;
 using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Markup.Xaml;
-using WPF.Views;
+using SafeNotes.Views;
 
-namespace WPF
+namespace SafeNotes
 {
     public partial class App : Application
     {

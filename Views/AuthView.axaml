@@ -1,8 +1,8 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:services="using:WPF.Services"
-             x:Class="WPF.Views.AuthView"
+             xmlns:services="using:SafeNotes.Services"
+             x:Class="SafeNotes.Views.AuthView"
              x:DataType="services:LanguageManager"
              Background="{Binding MainBg}"
              FontFamily="Segoe UI">

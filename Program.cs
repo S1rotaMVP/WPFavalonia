@@ -1,7 +1,7 @@
 ﻿using System;
 using Avalonia;
 
-namespace WPF
+namespace SafeNotes
 {
     internal class Program
     {

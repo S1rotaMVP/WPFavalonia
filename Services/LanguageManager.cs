@@ -1,10 +1,11 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.ComponentModel;
 using System.IO;
 using System.Runtime.CompilerServices;
 using System.Text.Json;
 
-namespace WPF.Services
+namespace SafeNotes.Services
 {
     public class LanguageManager : INotifyPropertyChanged
     {
@@ -19,6 +20,15 @@ namespace WPF.Services
 
         public bool IsUkrainian { get => _isUkrainian; set { if (_isUkrainian != value) { _isUkrainian = value; UpdateAll(); } } }
         public bool IsDarkMode { get => _isDarkMode; set { if (_isDarkMode != value) { _isDarkMode = value; UpdateAll(); } } }
+
+         public List<string> CommonTags { get; } = new List<string>
+         {
+               "#важливо", "#паролі", "#навчання", "#ідеї", "#робота", "#особисте",
+               "#плани", "#дати", "#чеки", "#код", "#рецепти", "#книги", "#фільми",
+               "#зустрічі", "#терміново", "#архів", "#покупки", "#спорт", "#здоров'я",
+               "#проекти", "#дизайн", "#фінанси", "#подорожі", "#сім'я", "#друзі",
+               "#нотатки", "#нагадування", "#софт", "#харчування", "#відпочинок"
+         };
 
         public string MainBg => IsDarkMode ? "#1a1a1a" : "#f5f5f5";
         public string CardBg => IsDarkMode ? "#2b2b2b" : "#ffffff";

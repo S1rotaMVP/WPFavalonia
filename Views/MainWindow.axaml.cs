@@ -1,7 +1,7 @@
 using Avalonia.Controls;
-using WPF.Views;
+using SafeNotes.Views;
 
-namespace WPF.Views
+namespace SafeNotes.Views
 {
     public partial class MainWindow : Window
     {

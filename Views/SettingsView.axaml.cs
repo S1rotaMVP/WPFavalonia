@@ -1,8 +1,7 @@
 using Avalonia.Controls;
 using Avalonia.Interactivity;
-using WPF.Services;
-
-namespace WPF.Views
+using SafeNotes.Services;
+namespace SafeNotes.Views
 {
     public partial class SettingsView : UserControl
     {
@@ -29,7 +28,7 @@ namespace WPF.Views
                 mainWin.ShowNotes();
         }
 
-        // ЛОГІКА ВИХОДУ З АКАУНТУ
+        // логіка виходу з акаунту
         private void BtnLogout_Click(object? sender, RoutedEventArgs e)
         {
             // 1. Скидаємо пошту поточного користувача на стандартне значення

@@ -4,10 +4,10 @@ using System;
 using System.IO;
 using System.Text.Json;
 using System.Text.RegularExpressions;
-using WPF.Models;
-using WPF.Services;
+using SafeNotes.Models;
+using SafeNotes.Services;
 
-namespace WPF.Views
+namespace SafeNotes.Views
 {
     public partial class AuthView : UserControl
     {

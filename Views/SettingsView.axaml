@@ -1,7 +1,7 @@
 ﻿<UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:services="using:WPF.Services"
-             x:Class="WPF.Views.SettingsView"
+             xmlns:services="using:SafeNotes.Services"
+             x:Class="SafeNotes.Views.SettingsView"
              x:DataType="services:LanguageManager"
              Background="{Binding MainBg}"> 
 
