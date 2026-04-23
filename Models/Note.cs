@@ -25,6 +25,8 @@ namespace SafeNotes.Models
         public string? ImagePath { get; set; }
         public DateTime LastModified { get; set; }
 
+        public DateTime CreatedAt { get; set; } = DateTime.Now;
+
         public event PropertyChangedEventHandler? PropertyChanged;
         protected void OnPropertyChanged([CallerMemberName] string? name = null) =>
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(name));

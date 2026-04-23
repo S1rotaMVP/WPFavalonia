@@ -1,7 +1,7 @@
 using Avalonia.Controls;
 using Avalonia.Interactivity;
-using Avalonia.Media.Imaging;    
-using Avalonia.Platform.Storage; 
+using Avalonia.Media.Imaging;
+using Avalonia.Platform.Storage;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -17,9 +17,8 @@ namespace SafeNotes.Views
     public partial class NotesView : UserControl
     {
         public ObservableCollection<Note> Notes { get; set; } = new ObservableCollection<Note>();
-        
+
         private string UserFilePath => Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Data", $"{LanguageManager.Instance.CurrentUserEmail}_notes.json");
-        // Шлях до папки з фотографіями
         private string PhotosDirectory => Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Data", "Photos");
 
         public NotesView()
@@ -31,8 +30,6 @@ namespace SafeNotes.Views
             NotesList.ItemsSource = Notes;
             RefreshTags();
         }
-
-        #region ОСНОВНА ЛОГІКА (ЗБЕРЕЖЕННЯ/ВИДАЛЕННЯ)
 
         private void BtnSaveNote_Click(object? sender, RoutedEventArgs e)
         {
@@ -57,7 +54,7 @@ namespace SafeNotes.Views
 
             TitleEditor.Text = "";
             NoteEditor.Text = "";
-            ShowImage(null); // Очищаємо картинку після збереження
+            ShowImage(null);
             SaveNotesToFile();
             RefreshTags();
         }
@@ -81,19 +78,21 @@ namespace SafeNotes.Views
             {
                 TitleEditor.Text = s.Title;
                 NoteEditor.Text = s.Content;
-                ShowImage(s.ImagePath); // ПОКАЗУЄМО ФОТО ПРИ ВИБОРІ
+                ShowImage(s.ImagePath);
+
+                // РУЧНЕ ОНОВЛЕННЯ ДАТ
+                TxtCreatedAt.Text = $"Створено: {s.CreatedAt:dd.MM.yyyy HH:mm}";
+                TxtModifiedAt.Text = $"Змінено: {s.LastModified:dd.MM.yyyy HH:mm}";
+                DatesPanel.IsVisible = true;
             }
             else
             {
                 TitleEditor.Text = "";
                 NoteEditor.Text = "";
                 ShowImage(null);
+                DatesPanel.IsVisible = false;
             }
         }
-
-        #endregion
-
-        #region РОБОТА З ФОТОГРАФІЯМИ ??
 
         private async void BtnAddImage_Click(object? sender, RoutedEventArgs e)
         {
@@ -102,7 +101,6 @@ namespace SafeNotes.Views
                 var topLevel = TopLevel.GetTopLevel(this);
                 if (topLevel == null) return;
 
-                // Відкриваємо вікно вибору файлу
                 var files = await topLevel.StorageProvider.OpenFilePickerAsync(new FilePickerOpenOptions
                 {
                     Title = "Виберіть зображення",
@@ -113,21 +111,17 @@ namespace SafeNotes.Views
                 {
                     var file = files[0];
 
-                    // Створюємо папку Photos, якщо її немає
                     if (!Directory.Exists(PhotosDirectory)) Directory.CreateDirectory(PhotosDirectory);
 
-                    // Робимо унікальне ім'я файлу (щоб не затерти старі фотки)
                     string fileName = Guid.NewGuid().ToString() + Path.GetExtension(file.Name);
                     string destPath = Path.Combine(PhotosDirectory, fileName);
 
-                    // Копіюємо файл у папку проекту
                     using (var stream = await file.OpenReadAsync())
                     using (var fileStream = File.Create(destPath))
                     {
                         await stream.CopyToAsync(fileStream);
                     }
 
-                    // Зберігаємо назву файлу в нотатку
                     selectedNote.ImagePath = fileName;
                     ShowImage(fileName);
                     SaveNotesToFile();
@@ -152,7 +146,6 @@ namespace SafeNotes.Views
             {
                 try
                 {
-                    // Завантажуємо бітмап
                     using (var stream = File.OpenRead(fullPath))
                     {
                         NoteImage.Source = new Bitmap(stream);
@@ -175,10 +168,6 @@ namespace SafeNotes.Views
                 SaveNotesToFile();
             }
         }
-
-        #endregion
-
-        #region ПОШУК ТА ТЕГИ
 
         private void SearchBox_KeyUp(object? sender, Avalonia.Input.KeyEventArgs e)
         {
@@ -231,10 +220,6 @@ namespace SafeNotes.Views
             }
         }
 
-        #endregion
-
-        #region СИСТЕМНІ ФУНКЦІЇ (FILE IO)
-
         private void SaveNotesToFile()
         {
             try
@@ -242,7 +227,14 @@ namespace SafeNotes.Views
                 var dir = Path.GetDirectoryName(UserFilePath);
                 if (!Directory.Exists(dir)) Directory.CreateDirectory(dir!);
                 var opt = new JsonSerializerOptions { WriteIndented = true, Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping };
-                File.WriteAllText(UserFilePath, JsonSerializer.Serialize(Notes, opt));
+
+                string jsonString = JsonSerializer.Serialize(Notes, opt);
+
+                if (LanguageManager.Instance.CurrentSessionKey != null)
+                {
+                    string encryptedData = CryptoHelper.EncryptString(jsonString, LanguageManager.Instance.CurrentSessionKey);
+                    File.WriteAllText(UserFilePath, encryptedData);
+                }
             }
             catch { }
         }
@@ -252,8 +244,14 @@ namespace SafeNotes.Views
             if (!File.Exists(UserFilePath)) return;
             try
             {
-                var loaded = JsonSerializer.Deserialize<ObservableCollection<Note>>(File.ReadAllText(UserFilePath));
-                if (loaded != null) { Notes.Clear(); foreach (var n in loaded) Notes.Add(n); }
+                string encryptedData = File.ReadAllText(UserFilePath);
+
+                if (LanguageManager.Instance.CurrentSessionKey != null)
+                {
+                    string jsonString = CryptoHelper.DecryptString(encryptedData, LanguageManager.Instance.CurrentSessionKey);
+                    var loaded = JsonSerializer.Deserialize<ObservableCollection<Note>>(jsonString);
+                    if (loaded != null) { Notes.Clear(); foreach (var n in loaded) Notes.Add(n); }
+                }
             }
             catch { }
         }
@@ -263,18 +261,17 @@ namespace SafeNotes.Views
             if (this.VisualRoot is MainWindow mainWin) mainWin.ShowSettings();
         }
 
-        #endregion
-
-        #region ФОРМАТУВАННЯ ТЕКСТУ
-
-        private void BtnBold_Click(object? sender, RoutedEventArgs e) =>
-            NoteEditor.FontWeight = NoteEditor.FontWeight == Avalonia.Media.FontWeight.Bold ? Avalonia.Media.FontWeight.Normal : Avalonia.Media.FontWeight.Bold;
-
-        private void BtnItalic_Click(object? sender, RoutedEventArgs e) =>
-            NoteEditor.FontStyle = NoteEditor.FontStyle == Avalonia.Media.FontStyle.Italic ? Avalonia.Media.FontStyle.Normal : Avalonia.Media.FontStyle.Italic;
-
-        private void BtnUnderline_Click(object? sender, RoutedEventArgs e) { }
-
-        #endregion
+        private void BtnRemoveTag_Click(object? sender, RoutedEventArgs e)
+        {
+            if (sender is Button btn && btn.CommandParameter is string tagToRemove)
+            {
+                if (NotesList.SelectedItem is Note selectedNote)
+                {
+                    selectedNote.Tags.Remove(tagToRemove);
+                    SaveNotesToFile();
+                    RefreshTags();
+                }
+            }
+        }
     }
 }
