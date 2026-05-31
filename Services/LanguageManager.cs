@@ -15,6 +15,7 @@ namespace SafeNotes.Services
         private bool _isUkrainian = true;
         private bool _isDarkMode = true;
         public string CurrentUserEmail { get; set; } = "guest"; // Хто зараз у системі
+        public byte[]? CurrentSessionKey { get; set; } // Ключ для шифрування поточної сесії
 
         public byte[]? CurrentSessionKey { get; set; }
 
@@ -48,6 +49,7 @@ namespace SafeNotes.Services
         public string TitleLabel => IsUkrainian ? "Назва:" : "Title:";
         public string TitleWatermark => IsUkrainian ? "Введіть заголовок..." : "Enter title...";
         public string NoteWatermark => IsUkrainian ? "Ваш текст тут..." : "Your text here...";
+        public string LogoutBtnText => IsUkrainian ? "ВИЙТИ З АКАУНТУ" : "LOGOUT";
 
         private LanguageManager() { LoadSettings(); }
         private void UpdateAll() { OnPropertyChanged(null); SaveSettings(); }

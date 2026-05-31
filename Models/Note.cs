@@ -24,6 +24,7 @@ namespace SafeNotes.Models
 
         public string? ImagePath { get; set; }
         public DateTime LastModified { get; set; }
+        public DateTime CreatedAt { get; set; } = DateTime.Now;
 
         public DateTime CreatedAt { get; set; } = DateTime.Now;
 
