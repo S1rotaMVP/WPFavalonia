@@ -17,8 +17,6 @@ namespace SafeNotes.Services
         public string CurrentUserEmail { get; set; } = "guest"; // Хто зараз у системі
         public byte[]? CurrentSessionKey { get; set; } // Ключ для шифрування поточної сесії
 
-        public byte[]? CurrentSessionKey { get; set; }
-
         private readonly string _configPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Data", "config.json");
 
         public bool IsUkrainian { get => _isUkrainian; set { if (_isUkrainian != value) { _isUkrainian = value; UpdateAll(); } } }

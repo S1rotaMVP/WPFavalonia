@@ -22,6 +22,7 @@ namespace SafeNotes.Views
             TxtTitle.Text = _isLoginMode ? "Вхід" : "Реєстрація";
             BtnAction.Content = _isLoginMode ? "Увійти" : "Зареєструватися";
             ConfirmPasswordField.IsVisible = !_isLoginMode;
+            BtnGeneratePassword.IsVisible = !_isLoginMode;
         }
 
         private void BtnAction_Click(object? sender, RoutedEventArgs e)
@@ -32,7 +33,6 @@ namespace SafeNotes.Views
             if (!Regex.IsMatch(email, @"^[a-zA-Z0-9._%+-]+@gmail\.com$")) { ErrorLabel.Text = "Тільки @gmail.com!"; return; }
             if (pass.Length < 6) { ErrorLabel.Text = "Мін. 6 символів!"; return; }
 
-            // Отримуємо шлях до папки Data
             string dataFolder = Path.GetDirectoryName(_userFile)!;
 
             if (_isLoginMode)
@@ -42,11 +42,9 @@ namespace SafeNotes.Views
                     var user = JsonSerializer.Deserialize<User>(File.ReadAllText(_userFile));
                     if (user != null && user.Email == email)
                     {
-                        // Перевіряємо хеш
                         string hashToVerify = CryptoHelper.HashPassword(pass, user.Salt);
                         if (hashToVerify == user.PasswordHash)
                         {
-                            // Пароль вірний! Генеруємо ключ для розшифровки нотаток
                             LanguageManager.Instance.CurrentSessionKey = CryptoHelper.GenerateSessionKey(pass, user.Salt);
                             LoginSuccess(email);
                         }
@@ -61,13 +59,11 @@ namespace SafeNotes.Views
                 if (pass != ConfirmPasswordField.Text) { ErrorLabel.Text = "Паролі різні!"; return; }
                 if (!Directory.Exists(dataFolder)) Directory.CreateDirectory(dataFolder);
 
-                // РЕЄСТРАЦІЯ: Генеруємо сіль та хешуємо пароль
                 string salt = CryptoHelper.GenerateSalt();
                 string hash = CryptoHelper.HashPassword(pass, salt);
 
                 File.WriteAllText(_userFile, JsonSerializer.Serialize(new User { Email = email, PasswordHash = hash, Salt = salt }));
 
-                // Одразу генеруємо сесійний ключ для нотаток
                 LanguageManager.Instance.CurrentSessionKey = CryptoHelper.GenerateSessionKey(pass, salt);
                 LoginSuccess(email);
             }
@@ -75,8 +71,22 @@ namespace SafeNotes.Views
 
         private void LoginSuccess(string email)
         {
-            LanguageManager.Instance.CurrentUserEmail = email; // Запам'ятали юзера
-            if (this.VisualRoot is MainWindow mainWin) mainWin.ShowNotes();
+            LanguageManager.Instance.CurrentUserEmail = email;
+            if (this.VisualRoot is MainWindow mainWin)
+            {
+                mainWin.StartInactivityTimer(); // ВМИКАЄМО ТАЙМЕР ПІСЛЯ ВХОДУ
+                mainWin.ShowNotes();
+            }
+        }
+
+        private void BtnGeneratePassword_Click(object? sender, RoutedEventArgs e)
+        {
+            string newPass = CryptoHelper.GenerateStrongPassword(12);
+            PasswordField.Text = newPass;
+            ConfirmPasswordField.Text = newPass;
+            // Робимо пароль видимим, щоб користувач міг його записати
+            PasswordField.PasswordChar = '\0';
+            ConfirmPasswordField.PasswordChar = '\0';
         }
     }
 }

@@ -1,5 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
-<UserControl xmlns="https://github.com/avaloniaui"
+﻿<UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:services="using:SafeNotes.Services"
              x:Class="SafeNotes.Views.AuthView"
@@ -8,66 +7,71 @@
              FontFamily="Segoe UI">
 
     <Grid>
-        <Border Background="{Binding CardBg}" 
+        <Border Background="{Binding CardBg}"
                 Width="350" VerticalAlignment="Center" HorizontalAlignment="Center"
-                Padding="30" CornerRadius="20" 
+                Padding="30" CornerRadius="20"
                 BoxShadow="0 10 30 0 #60000000"
                 BorderBrush="{Binding AccentColor}" BorderThickness="1.5">
-            
+
             <StackPanel Spacing="15">
-                <TextBlock Text="SAFE NOTES" Foreground="{Binding AccentColor}" 
+                <TextBlock Text="SAFE NOTES" Foreground="{Binding AccentColor}"
                            FontSize="26" FontWeight="Heavy" HorizontalAlignment="Center" Margin="0,0,0,10"/>
-                
-                <TextBlock x:Name="TxtTitle" Text="Вхід" Foreground="{Binding TextColor}" 
+
+                <TextBlock x:Name="TxtTitle" Text="Вхід" Foreground="{Binding TextColor}"
                            FontSize="18" FontWeight="Bold" HorizontalAlignment="Center"/>
 
-                <TextBox x:Name="EmailField" Watermark="Електронна пошта (Gmail)" 
-         Height="45" CornerRadius="10" 
-         Background="{Binding CardBg}" 
-         Foreground="{Binding TextColor}" 
-         BorderBrush="{Binding AccentColor}">
-    <TextBox.Resources>
-        <SolidColorBrush x:Key="TextControlBackgroundFocused" Color="{Binding CardBg}"/>
-        <SolidColorBrush x:Key="TextControlBackgroundPointerOver" Color="{Binding CardBg}"/>
-        <SolidColorBrush x:Key="TextControlForegroundFocused" Color="{Binding TextColor}"/>
-    </TextBox.Resources>
-</TextBox>
+                <TextBox x:Name="EmailField" Watermark="Електронна пошта (Gmail)"
+                         Height="45" CornerRadius="10"
+                         Background="{Binding CardBg}"
+                         Foreground="{Binding TextColor}"
+                         BorderBrush="{Binding AccentColor}">
+                    <TextBox.Resources>
+                        <SolidColorBrush x:Key="TextControlBackgroundFocused" Color="{Binding CardBg}"/>
+                        <SolidColorBrush x:Key="TextControlBackgroundPointerOver" Color="{Binding CardBg}"/>
+                        <SolidColorBrush x:Key="TextControlForegroundFocused" Color="{Binding TextColor}"/>
+                    </TextBox.Resources>
+                </TextBox>
 
-<TextBox x:Name="PasswordField" Watermark="Пароль" PasswordChar="*"
-         Height="45" CornerRadius="10" Margin="0,10,0,0"
-         Background="{Binding CardBg}" 
-         Foreground="{Binding TextColor}" 
-         BorderBrush="{Binding AccentColor}">
-    <TextBox.Resources>
-        <SolidColorBrush x:Key="TextControlBackgroundFocused" Color="{Binding CardBg}"/>
-        <SolidColorBrush x:Key="TextControlBackgroundPointerOver" Color="{Binding CardBg}"/>
-        <SolidColorBrush x:Key="TextControlForegroundFocused" Color="{Binding TextColor}"/>
-    </TextBox.Resources>
-</TextBox>
+                <Grid Margin="0,0,0,15" ColumnDefinitions="*, Auto">
+                    <TextBox Grid.Column="0" x:Name="PasswordField" PasswordChar="•" Watermark="Пароль"
+                             Height="40" Background="{Binding MainBg}" Foreground="{Binding TextColor}"
+                             CornerRadius="10" BorderBrush="{Binding AccentColor}" BorderThickness="1.5">
 
-                <TextBox x:Name="ConfirmPasswordField" Watermark="Підтвердіть пароль" PasswordChar="*"
-         IsVisible="False"
-         Height="45" CornerRadius="10" Margin="0,10,0,0"
-         Background="{Binding CardBg}" 
-         Foreground="{Binding TextColor}" 
-         BorderBrush="{Binding AccentColor}">
-    <TextBox.Resources>
-        <SolidColorBrush x:Key="TextControlBackgroundFocused" Color="{Binding CardBg}"/>
-        <SolidColorBrush x:Key="TextControlBackgroundPointerOver" Color="{Binding CardBg}"/>
-        <SolidColorBrush x:Key="TextControlForegroundFocused" Color="{Binding TextColor}"/>
-    </TextBox.Resources>
-</TextBox>
+                        <TextBox.Resources>
+                            <SolidColorBrush x:Key="TextControlBackgroundFocused" Color="{Binding MainBg}"/>
+                            <SolidColorBrush x:Key="TextControlBackgroundPointerOver" Color="{Binding MainBg}"/>
+                            <SolidColorBrush x:Key="TextControlForegroundFocused" Color="{Binding TextColor}"/>
+                        </TextBox.Resources>
+                    </TextBox>
 
-                <TextBlock x:Name="ErrorLabel" Text="" Foreground="#FF4444" FontSize="12" 
+                    <Button Grid.Column="1" x:Name="BtnGeneratePassword" Click="BtnGeneratePassword_Click" IsVisible="False"
+                            Width="43" Height="40" Margin="10,0,0,0" Background="{Binding AccentColor}" CornerRadius="10">
+                        <PathIcon Data="M7,14A2,2 0 0,1 5,12A2,2 0 0,1 7,10A2,2 0 0,1 9,12A2,2 0 0,1 7,14M12.65,10C11.83,7.67 9.61,6 7,6A6,6 0 0,0 1,12A6,6 0 0,0 7,18C9.61,18 11.83,16.33 12.65,14H17V18H21V14H23V10H12.65Z"
+                                  Foreground="Black" Width="20" Height="20"/>
+                    </Button>
+                </Grid>
+
+                <TextBox x:Name="ConfirmPasswordField" Watermark="Підтвердіть пароль" PasswordChar="•"
+                         IsVisible="False" Height="45" CornerRadius="10" Margin="0,10,0,0"
+                         Background="{Binding CardBg}" Foreground="{Binding TextColor}"
+                         BorderBrush="{Binding AccentColor}">
+                    <TextBox.Resources>
+                        <SolidColorBrush x:Key="TextControlBackgroundFocused" Color="{Binding CardBg}"/>
+                        <SolidColorBrush x:Key="TextControlBackgroundPointerOver" Color="{Binding CardBg}"/>
+                        <SolidColorBrush x:Key="TextControlForegroundFocused" Color="{Binding TextColor}"/>
+                    </TextBox.Resources>
+                </TextBox>
+
+                <TextBlock x:Name="ErrorLabel" Text="" Foreground="#FF4444" FontSize="12"
                            HorizontalAlignment="Center" TextWrapping="Wrap"/>
 
                 <Button x:Name="BtnAction" Content="Увійти" Click="BtnAction_Click"
                         HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"
-                        Height="45" Background="{Binding AccentColor}" Foreground="Black" 
+                        Height="45" Background="{Binding AccentColor}" Foreground="Black"
                         FontWeight="Bold" CornerRadius="10"/>
 
                 <Button x:Name="BtnSwitch" Content="Немає аккаунту? Створити" Click="BtnSwitch_Click"
-                        Background="Transparent" Foreground="{Binding AccentColor}" 
+                        Background="Transparent" Foreground="{Binding AccentColor}"
                         HorizontalAlignment="Center" FontSize="12"/>
             </StackPanel>
         </Border>
